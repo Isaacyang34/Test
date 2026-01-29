@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Gemini",
+  "title": "ESP32-C3 KTY84 Sensor",
+  "description": "A single KTY84 temperature sensor connected to an ESP32-C3, with an OLED display.",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -45, "left": -170, "attrs": { "i2cAddress": "0x3C" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 140, "left": -110, "attrs": { "value": "2200" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 200, "left": -140, "attrs": { "value": "2000" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "" ],
+    [ "esp:RX", "$serialMonitor:TX", "" ],
+    [ "esp:GND.1", "oled:GND", "black" ],
+    [ "esp:5", "oled:SDA", "green" ],
+    [ "esp:6", "oled:SCL", "blue" ],
+    [ "esp:3V3.1", "oled:VCC", "red" ],
+    [ "esp:3V3.1", "r1:1", "red" ],
+    [ "r1:2", "esp:0", "green" ],
+    [ "pot1:GND", "esp:GND.1", "black" ],
+    [ "pot1:SIG", "esp:0", "green" ],
+    [ "pot1:VCC", "pot1:SIG", "green" ]
+  ],
+  "dependencies": {}
+}

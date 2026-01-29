@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Gemini Code Assist",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -60, "left": 60, "attrs": { "color": "red", "label": "Relay 1 (26)" } },
+    { "type": "wokwi-led", "id": "led2", "top": -60, "left": 130, "attrs": { "color": "green", "label": "Relay 2 (27)" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 100, "left": 20, "attrs": {} },
+    { "type": "wokwi-text", "id": "txt1", "top": 170, "left": 30, "text": "Simulate Temp (GPIO 34)" }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:26", "led1:A", "red", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:27", "led2:A", "green", [ "v0" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:34", "blue", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v0" ] ]
+  ]
+}

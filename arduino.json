@@ -1,0 +1,6 @@
+{
+    "configuration": "esp32:esp32:esp32c3",
+    "board": "esp32:esp32:esp32c3",
+    "sketch": "EPS32_C3_OLED_KTY84-130_S.ino",
+    "output": "build"
+}
